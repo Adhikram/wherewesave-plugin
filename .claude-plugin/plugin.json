@@ -7,6 +7,7 @@
   "homepage": "https://wherewesave.com",
   "repository": "https://github.com/Adhikram/wherewesave-plugin",
   "privacyPolicyUrl": "https://wherewesave.com/privacy.html",
+  "documentationUrl": "https://github.com/Adhikram/wherewesave-plugin#readme",
   "license": "MIT",
   "keywords": ["bookmarks", "saved-posts", "links", "notes", "mcp"]
 }
