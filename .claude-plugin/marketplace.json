@@ -1,0 +1,6 @@
+{
+  "name": "wherewesave-plugin",
+  "description": "WhereWeSave for Claude",
+  "owner": { "name": "Adhikram Maitra" },
+  "plugins": [{ "name": "wherewesave", "source": "./", "description": "Ask Claude where you saved that post." }]
+}

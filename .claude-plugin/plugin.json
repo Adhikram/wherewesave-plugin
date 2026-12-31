@@ -1,0 +1,12 @@
+{
+  "name": "wherewesave",
+  "displayName": "WhereWeSave",
+  "version": "0.1.0",
+  "description": "Ask Claude where you saved that post. Search the links, tabs and notes in your WhereWeSave library, save a link or add a note.",
+  "author": { "name": "Adhikram Maitra", "url": "https://github.com/Adhikram" },
+  "homepage": "https://wherewesave.com",
+  "repository": "https://github.com/Adhikram/wherewesave-plugin",
+  "privacyPolicyUrl": "https://wherewesave.com/privacy.html",
+  "license": "MIT",
+  "keywords": ["bookmarks", "saved-posts", "links", "notes", "mcp"]
+}
