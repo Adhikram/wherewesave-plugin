@@ -21,7 +21,7 @@ WhereWeSave keeps the posts and links you save from any app in tabs you name, li
    ```
 3. Connect: Claude opens a wherewesave.com page. Sign in and allow it. In Claude Code, start this with `/mcp`.
 
-Connecting an assistant is planned as a WhereWeSave Pro feature. Pro is not on sale yet, and right now any account can connect.
+Connecting Claude is free right now. Any WhereWeSave account can do it, and you do not need Pro.
 
 ## What Claude can and cannot do
 
