@@ -1,7 +1,7 @@
 {
   "name": "wherewesave",
   "displayName": "WhereWeSave",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask Claude where you saved that post. Search the links, tabs and notes in your WhereWeSave library, save a link or add a note.",
   "author": { "name": "Adhikram Maitra", "url": "https://github.com/Adhikram" },
   "homepage": "https://wherewesave.com",
