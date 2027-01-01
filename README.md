@@ -13,13 +13,8 @@ WhereWeSave keeps the posts and links you save from any app in tabs you name, li
 ## Set up
 
 1. Get WhereWeSave at [wherewesave.com](https://wherewesave.com) and sign in, so your saves are in your account.
-2. Install the plugin. In Claude Code you can also install it from this repo:
-
-   ```
-   claude plugin marketplace add Adhikram/wherewesave-plugin
-   claude plugin install wherewesave@wherewesave-plugin
-   ```
-3. Connect: Claude opens a wherewesave.com page. Sign in and allow it. In Claude Code, start this with `/mcp`.
+2. Add WhereWeSave from the plugin directory in Claude.
+3. Connect: Claude opens a wherewesave.com page. Sign in and allow it.
 
 Connecting Claude is free right now. Any WhereWeSave account can do it, and you do not need Pro.
 
