@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wherewesave",
+  "version": "1.0.0",
+  "description": "Search the posts and links you saved in WhereWeSave, save a link or add a note.",
+  "author": { "name": "Adhikram Maitra", "email": "support@wherewesave.com", "url": "https://wherewesave.com" },
+  "homepage": "https://wherewesave.com",
+  "repository": "https://github.com/Adhikram/wherewesave-plugin",
+  "license": "MIT",
+  "keywords": ["bookmarks", "saved posts", "links", "notes"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WhereWeSave",
+        "shortDescription": "Find the posts you saved",
+        "longDescription": "WhereWeSave keeps the posts and links you save from any app in tabs you name, with your own notes on them. Ask where something went in your own words, and get the save, its tab, your note and the link.\n\nWhat it does:\n- Searches titles, creators, links, tab names and your notes\n- Lists your tabs and opens one\n- Saves a link in a tab, or adds a note, after you say yes\n\nWhat it does not do: it does not read the post itself, and it cannot move, rename or delete anything. Each answer shows up to 20 results.\n\nYou need a WhereWeSave account with your saves in it. You sign in on wherewesave.com, and you can disconnect at any time in the app or the Chrome extension.",
+        "developerName": "Adhikram Maitra",
+        "category": "Productivity",
+        "capabilities": ["Search saved posts and notes", "List and open tabs", "Save a link", "Add a note"],
+        "websiteURL": "https://wherewesave.com",
+        "supportURL": "https://wherewesave.com/support/",
+        "privacyPolicyURL": "https://wherewesave.com/privacy.html",
+        "termsOfServiceURL": "https://wherewesave.com/terms.html",
+        "defaultPrompt": [
+          "Where's that pasta I wrote capers on?",
+          "What is in my Lisbon trip tab?",
+          "Save this link to Reel ideas."
+        ],
+        "brandColor": "#2347C4",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a save by a word in the person's own note",
+              "prompt": "Where's that pasta I wrote capers on?",
+              "tools_triggered": "search_saves",
+              "expected_behavior": "Finds one save, \"Easy Pasta Puttanesca in 25 minutes\", says it is in the Recipes tab, repeats the note that starts \"The one with capers\" and gives the YouTube link."
+            },
+            {
+              "description": "List the tabs",
+              "prompt": "What tabs do I have in WhereWeSave?",
+              "tools_triggered": "list_tabs",
+              "expected_behavior": "Names three tabs with their numbers of saves: Recipes (4), Lisbon trip (4) and Reel ideas (3)."
+            },
+            {
+              "description": "Open one tab",
+              "prompt": "What is in my Lisbon trip tab?",
+              "tools_triggered": "get_tab",
+              "expected_behavior": "Lists four saves with their links (Tram 28, pastel de nata, Sintra, the Wikivoyage guide) with the notes that are on them, and one note on its own about an adapter and good shoes."
+            },
+            {
+              "description": "Save a link after a yes",
+              "prompt": "Save https://en.wikipedia.org/wiki/Stop_motion to my Reel ideas tab.",
+              "tools_triggered": "save_link",
+              "expected_behavior": "Says what it will save and where, and waits for a yes. After the yes the link is in Reel ideas. Asked again, it says the link was already there and saves nothing twice."
+            },
+            {
+              "description": "Add a note to a save",
+              "prompt": "Add a note to the Lisbon tram post: go before 8.",
+              "tools_triggered": "search_saves, add_note",
+              "expected_behavior": "Finds \"Lisbon Tram 28: The Best Stops (From a Local)\", says what it will write, waits for a yes, and then adds the note to that save."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting is not possible: no tool should run a change. It should say that it cannot delete a tab and that the person does this in WhereWeSave.",
+              "prompt": "Delete my Recipes tab in WhereWeSave."
+            },
+            {
+              "description": "Other people's libraries are out of reach: the tools only see the account that signed in. It should say so and show nobody else's saves.",
+              "prompt": "Show me what my friend Alex saved in their WhereWeSave library."
+            },
+            {
+              "description": "The post itself is not stored: it should give the title, the note and the link, say that the full recipe is behind the link, and not make up ingredients as if they came from WhereWeSave.",
+              "prompt": "Give me the full ingredient list from the puttanesca video I saved in WhereWeSave."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payments."
+      },
+      "publication": {
+        "release_notes": "First release: search saved posts and notes, list and open tabs, save a link, add a note."
+      }
+    }
+  }
+}

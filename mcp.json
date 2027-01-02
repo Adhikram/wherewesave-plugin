@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "wherewesave": {
+      "type": "streamable-http",
+      "url": "https://mcp.wherewesave.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.wherewesave.com/authorize",
+            "tokenUrl": "https://mcp.wherewesave.com/token",
+            "registrationUrl": "https://mcp.wherewesave.com/register",
+            "resource": "https://mcp.wherewesave.com/mcp",
+            "baseScopes": ["wherewesave.read", "wherewesave.write"],
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}
